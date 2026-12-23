@@ -1,0 +1,26 @@
+# Local PostgreSQL for Golden Farms (Payload CMS).
+# Start with: docker compose up -d
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: goldenfarms
+      POSTGRES_PASSWORD: goldenfarms
+      POSTGRES_DB: goldenfarms
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - gf_pgdata:/var/lib/postgresql/data
+
+  # Optional local mail catcher for testing enquiry notifications (development only).
+  # Start with: docker compose --profile mail up -d   ·  Inbox: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    profiles: ['mail']
+    ports:
+      - '127.0.0.1:1025:1025'
+      - '127.0.0.1:8025:8025'
+
+volumes:
+  gf_pgdata:

@@ -1,0 +1,23 @@
+# Never bake uploaded media, secrets or local build output into the image.
+# Uploaded media lives in the `golden-farms-media` volume mounted at /app/media.
+/media
+/backups
+.env
+.env.*
+!.env.example
+
+# Rebuilt inside the image
+/node_modules
+/.next
+*.tsbuildinfo
+next-env.d.ts
+
+# Local tooling / VCS
+.git
+.vscode
+.idea
+.DS_Store
+npm-debug.log*
+/coverage
+/test-results
+/playwright-report

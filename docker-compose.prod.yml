@@ -1,0 +1,78 @@
+# Golden Farms — production stack (app + PostgreSQL) with persistent storage.
+#
+#   Plain Docker:  docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+#   Coolify:       Docker Compose build pack, "Docker Compose Location" = /docker-compose.prod.yml
+#
+# Persistent data lives in named volumes, which Docker creates automatically on the first
+# deployment and keeps when containers are rebuilt, recreated or redeployed:
+#   golden-farms-media  → /app/media                (uploaded images; Payload upload directory)
+#   golden-farms-db     → /var/lib/postgresql/data  (database, incl. media records)
+# Never run `docker compose down -v` / delete the volumes: that erases uploads and the database.
+# (The local development stack is docker-compose.yml.)
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?NEXT_PUBLIC_SITE_URL is required}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?NEXT_PUBLIC_SITE_URL is required}
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?PAYLOAD_SECRET is required}
+      DATABASE_URL: postgres://goldenfarms:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/goldenfarms
+      # Payload's upload directory (src/collections/Media.ts → upload.staticDir). Must match the mount below.
+      MEDIA_DIR: /app/media
+      DATABASE_POOL_MAX: ${DATABASE_POOL_MAX:-10}
+      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-1}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      EMAIL_FROM_ADDRESS: ${EMAIL_FROM_ADDRESS:-}
+      EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-Golden Farms Website}
+      ENQUIRY_NOTIFICATION_EMAIL: ${ENQUIRY_NOTIFICATION_EMAIL:-}
+    volumes:
+      - golden-farms-media:/app/media
+    expose:
+      - '3000'
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 240s
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: goldenfarms
+      POSTGRES_DB: goldenfarms
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - golden-farms-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U goldenfarms -d goldenfarms']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  golden-farms-media:
+    # Fixed name so the volume is found again after rebuilds and stack renames.
+    # (Coolify additionally prefixes it with the resource UUID — see README.)
+    name: golden-farms-media
+  golden-farms-db:
+    name: golden-farms-db
