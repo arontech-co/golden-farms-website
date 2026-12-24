@@ -26,7 +26,9 @@ services:
       PORT: '3000'
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?NEXT_PUBLIC_SITE_URL is required}
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:?PAYLOAD_SECRET is required}
-      DATABASE_URL: postgres://goldenfarms:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/goldenfarms
+      # Full PostgreSQL connection string. For the bundled postgres service below:
+      #   postgresql://goldenfarms:<POSTGRES_PASSWORD>@postgres:5432/goldenfarms
+      DATABASE_URI: ${DATABASE_URI:?DATABASE_URI is required}
       # Payload's upload directory (src/collections/Media.ts → upload.staticDir). Must match the mount below.
       MEDIA_DIR: /app/media
       DATABASE_POOL_MAX: ${DATABASE_POOL_MAX:-10}

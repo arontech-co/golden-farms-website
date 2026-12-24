@@ -30,7 +30,7 @@ ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
 # Placeholders only satisfy config validation during compilation; no database is contacted
 # and no secret is stored in the image (real values are supplied at runtime).
 RUN PAYLOAD_SECRET=compile-only-placeholder \
-    DATABASE_URL=postgres://compile:compile@127.0.0.1:1/compile \
+    DATABASE_URI=postgresql://compile:compile@127.0.0.1:1/compile \
     NODE_OPTIONS="--no-deprecation --max-old-space-size=4096" \
     npx next build --experimental-build-mode=compile
 

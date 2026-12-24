@@ -1,7 +1,7 @@
 # Golden Farms — production deployment runbook
 
 This guide assumes a Linux server (VPS) running **Node.js 20.9+ (22 LTS recommended)**, **PostgreSQL 17**, and
-**nginx** as an HTTPS reverse proxy. A managed PostgreSQL service works the same way: only `DATABASE_URL` changes.
+**nginx** as an HTTPS reverse proxy. A managed PostgreSQL service works the same way: only `DATABASE_URI` changes.
 
 The app is a single Next.js process (`next start`) that also serves the Payload CMS admin at `/admin`.
 Run **one** instance: the enquiry rate limiter is in memory and uploaded media is on local disk.
@@ -15,7 +15,7 @@ them. `.env.example` documents each one.
 
 | Variable | Required | Example / notes |
 | --- | --- | --- |
-| `DATABASE_URL` | yes | `postgres://goldenfarms:<password>@127.0.0.1:5432/goldenfarms_prod`. Add `?sslmode=require` for a managed database. |
+| `DATABASE_URI` | yes | `postgres://goldenfarms:<password>@127.0.0.1:5432/goldenfarms_prod`. Add `?sslmode=require` for a managed database. |
 | `PAYLOAD_SECRET` | yes | `openssl rand -hex 32`. Changing it signs every admin out. |
 | `NEXT_PUBLIC_SITE_URL` | yes | `https://www.goldenfarmsgroup.com`. No trailing slash. Read at **build time**: rebuild after changing it. |
 | `NODE_ENV` | yes | `production` |
@@ -209,13 +209,13 @@ switches over:
 sudo -u postgres createdb -O goldenfarms goldenfarms_restore
 
 # 2. Restore database + media into new locations
-DATABASE_URL=postgres://goldenfarms:<pw>@127.0.0.1:5432/goldenfarms_restore \
+DATABASE_URI=postgres://goldenfarms:<pw>@127.0.0.1:5432/goldenfarms_restore \
 MEDIA_DIR=/srv/goldenfarms/media-restore \
   scripts/restore.sh /srv/goldenfarms/backups/goldenfarms-db-<time>.dump \
                      /srv/goldenfarms/backups/goldenfarms-media-<time>.tar.gz
 
 # 3. Point the app at the restored copy and restart
-#    (edit DATABASE_URL and MEDIA_DIR in /etc/goldenfarms.env)
+#    (edit DATABASE_URI and MEDIA_DIR in /etc/goldenfarms.env)
 sudo systemctl restart goldenfarms
 curl -fsS https://www.goldenfarmsgroup.com/healthz
 ```

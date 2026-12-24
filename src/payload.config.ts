@@ -24,8 +24,8 @@ const dirname = path.dirname(filename)
 if (!process.env.PAYLOAD_SECRET) {
   throw new Error('PAYLOAD_SECRET is not set. Copy .env.example to .env and fill it in.')
 }
-if (!process.env.DATABASE_URL) {
-  throw new Error('DATABASE_URL is not set. Copy .env.example to .env and fill it in.')
+if (!process.env.DATABASE_URI) {
+  throw new Error('DATABASE_URI is not set. Copy .env.example to .env and fill it in.')
 }
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '')
@@ -73,7 +73,7 @@ export default buildConfig({
   },
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URL,
+      connectionString: process.env.DATABASE_URI,
       max: Number(process.env.DATABASE_POOL_MAX) || 10,
       idleTimeoutMillis: 30_000,
       connectionTimeoutMillis: 10_000,

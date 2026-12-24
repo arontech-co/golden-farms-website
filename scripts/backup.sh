@@ -1,7 +1,7 @@
 #!/bin/sh
 # Golden Farms — backup the PostgreSQL database and uploaded media.
 #
-# Usage:   DATABASE_URL=postgres://... MEDIA_DIR=/srv/goldenfarms/media scripts/backup.sh [output-dir]
+# Usage:   DATABASE_URI=postgres://... MEDIA_DIR=/srv/goldenfarms/media scripts/backup.sh [output-dir]
 # Output:  <output-dir>/goldenfarms-db-<UTC timestamp>.dump        (pg_dump custom format)
 #          <output-dir>/goldenfarms-media-<UTC timestamp>.tar.gz   (uploaded files)
 # Optional: BACKUP_KEEP_DAYS=30 deletes this script's backups older than N days (off unless set).
@@ -9,7 +9,7 @@
 set -eu
 
 OUT_DIR="${1:-./backups}"
-: "${DATABASE_URL:?DATABASE_URL must be set}"
+: "${DATABASE_URI:?DATABASE_URI must be set}"
 MEDIA_DIR="${MEDIA_DIR:-./media}"
 STAMP="$(date -u +%Y%m%d-%H%M%S)"
 
@@ -17,7 +17,7 @@ umask 077 # backups contain customer enquiries — owner-only permissions
 mkdir -p "$OUT_DIR"
 
 DB_FILE="$OUT_DIR/goldenfarms-db-$STAMP.dump"
-pg_dump --format=custom --no-owner --no-privileges --dbname="$DATABASE_URL" --file="$DB_FILE"
+pg_dump --format=custom --no-owner --no-privileges --dbname="$DATABASE_URI" --file="$DB_FILE"
 pg_restore --list "$DB_FILE" >/dev/null # fails if the archive is unreadable
 echo "Database backup: $DB_FILE"
 

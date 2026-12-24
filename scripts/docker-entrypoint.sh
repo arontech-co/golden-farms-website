@@ -6,7 +6,7 @@
 # 4. Start the Next.js server.
 set -eu
 
-: "${DATABASE_URL:?DATABASE_URL must be set}"
+: "${DATABASE_URI:?DATABASE_URI must be set}"
 : "${PAYLOAD_SECRET:?PAYLOAD_SECRET must be set}"
 : "${NEXT_PUBLIC_SITE_URL:?NEXT_PUBLIC_SITE_URL must be set}"
 MEDIA_DIR="${MEDIA_DIR:-/app/media}"
