@@ -167,7 +167,6 @@ After changing collections run `npm run generate:types` and `npm run migrate:cre
 NEXT_PUBLIC_SITE_URL=https://www.example.com      # your real domain; it is compiled into the build
 PAYLOAD_SECRET=<openssl rand -hex 32>
 POSTGRES_PASSWORD=<openssl rand -hex 24>
-DATABASE_URI=postgresql://goldenfarms:<same POSTGRES_PASSWORD>@postgres:5432/goldenfarms
 # Optional: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, EMAIL_FROM_ADDRESS, ENQUIRY_NOTIFICATION_EMAIL,
 #           TRUSTED_PROXY_HOPS (default 1), DATABASE_POOL_MAX (default 10)
 
@@ -184,9 +183,9 @@ Put your HTTPS reverse proxy in front of it. Updates use the same `up -d --build
 1. **New Resource → Public/Private Repository**, choose this repo and branch, and set **Build Pack** to
    **Docker Compose**.
 2. Set **Docker Compose Location** to `/docker-compose.prod.yml`.
-3. Under **Environment Variables**, add `NEXT_PUBLIC_SITE_URL`, `PAYLOAD_SECRET`, `POSTGRES_PASSWORD` and
-   `DATABASE_URI=postgresql://goldenfarms:<same POSTGRES_PASSWORD>@postgres:5432/goldenfarms`, plus the
-   optional SMTP variables. Tick **Build Variable** on `NEXT_PUBLIC_SITE_URL`, because it is needed at build time.
+3. Under **Environment Variables**, add `NEXT_PUBLIC_SITE_URL`, `PAYLOAD_SECRET` and `POSTGRES_PASSWORD`, plus the
+   optional SMTP variables. No database URL is needed: the app connects to the stack's `postgres` service
+   with `POSTGRES_PASSWORD`. Tick **Build Variable** on `NEXT_PUBLIC_SITE_URL`, because it is needed at build time.
    Keep `TRUSTED_PROXY_HOPS=1`, since Coolify's proxy is the single hop in front of the app.
 4. Set the **Domain** on the `app` service, e.g. `https://www.example.com:3000`. The `:3000` tells Coolify's proxy
    which container port to route to. Do not expose `postgres`.

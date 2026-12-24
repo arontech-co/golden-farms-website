@@ -24,6 +24,13 @@ const dirname = path.dirname(filename)
 if (!process.env.PAYLOAD_SECRET) {
   throw new Error('PAYLOAD_SECRET is not set. Copy .env.example to .env and fill it in.')
 }
+// Docker Compose (docker-compose.prod.yml) passes the postgres service's own settings instead of a URL:
+// build the connection string from them, URL-encoding the password so any character is safe.
+if (!process.env.DATABASE_URI && process.env.POSTGRES_HOST && process.env.POSTGRES_PASSWORD) {
+  const { POSTGRES_HOST, POSTGRES_PORT, POSTGRES_USER, POSTGRES_DB, POSTGRES_PASSWORD } = process.env
+  const e = encodeURIComponent
+  process.env.DATABASE_URI = `postgresql://${e(POSTGRES_USER ?? '')}:${e(POSTGRES_PASSWORD)}@${POSTGRES_HOST}:${POSTGRES_PORT || '5432'}/${e(POSTGRES_DB ?? '')}`
+}
 if (!process.env.DATABASE_URI) {
   throw new Error('DATABASE_URI is not set. Copy .env.example to .env and fill it in.')
 }

@@ -6,7 +6,8 @@
 # 4. Start the Next.js server.
 set -eu
 
-: "${DATABASE_URI:?DATABASE_URI must be set}"
+# The database comes from DATABASE_URI, or from POSTGRES_HOST/USER/DB/PASSWORD (see src/payload.config.ts).
+[ -n "${DATABASE_URI:-}" ] || [ -n "${POSTGRES_PASSWORD:-}" ] || { echo "DATABASE_URI or POSTGRES_PASSWORD must be set" >&2; exit 1; }
 : "${PAYLOAD_SECRET:?PAYLOAD_SECRET must be set}"
 : "${NEXT_PUBLIC_SITE_URL:?NEXT_PUBLIC_SITE_URL must be set}"
 MEDIA_DIR="${MEDIA_DIR:-/app/media}"
