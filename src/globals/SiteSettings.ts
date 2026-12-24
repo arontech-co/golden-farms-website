@@ -37,7 +37,7 @@ export const SiteSettings: GlobalConfig = {
       relationTo: 'media',
       admin: {
         description:
-          'Optional. When empty, the official emblem bundled with the website (public/brand/golden-farms-emblem.png) is used.',
+          'Not shown on the website: the header and footer always use the official emblem bundled with the website (public/brand/golden-farms-emblem.png).',
       },
     },
     {

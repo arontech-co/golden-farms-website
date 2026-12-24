@@ -2,6 +2,7 @@ import type { Product, SiteSetting } from '@/payload-types'
 
 import { businessLocation, contactPeople } from './contact'
 import { absoluteUrl, BRAND, SITE_URL } from './site'
+import { brandAsset } from './brand-assets'
 import { toImage } from './media'
 
 /**
@@ -12,7 +13,7 @@ export function organizationSchema(settings: SiteSetting) {
   const sameAs = settings.socialLinks?.map((s) => s.url).filter(Boolean) ?? []
   const people = contactPeople(settings)
   const location = businessLocation(settings)
-  const logo = absoluteUrl('/brand/icon-512.png')
+  const logo = absoluteUrl(brandAsset('/brand/icon-512.png'))
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     // LocalBusiness is a subtype of Organization, so the shared @id keeps product references valid.

@@ -15,6 +15,7 @@ import { SiteSettings } from './globals/SiteSettings'
 import { PageImages } from './globals/PageImages'
 import { migrations } from './migrations'
 import { smtpConfig } from './lib/email-config'
+import { brandAsset } from './lib/brand-assets'
 import { contentTransferEndpoints } from './lib/content-transfer/endpoints'
 import { withImportOnlyIds } from './lib/content-transfer/transfer'
 
@@ -52,7 +53,7 @@ export default buildConfig({
     },
     meta: {
       titleSuffix: ' — Golden Farms Admin',
-      icons: [{ rel: 'icon', type: 'image/png', url: '/brand/icon-64.png' }],
+      icons: [{ rel: 'icon', type: 'image/png', url: brandAsset('/brand/icon-64.png') }],
     },
     components: {
       graphics: {

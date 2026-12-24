@@ -1,6 +1,7 @@
 'use client'
 
 import './(frontend)/globals.css'
+import { brandAsset } from '@/lib/brand-assets'
 
 /** Last-resort error page, used when the site layout itself cannot render. */
 export default function GlobalError({ retry }: { error: unknown; retry: () => void }) {
@@ -10,7 +11,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
         <title>Temporarily unavailable | Golden Farms</title>
         <main className="container-gf flex min-h-screen max-w-2xl flex-col justify-center py-24">
           {/* eslint-disable-next-line @next/next/no-img-element -- next/image is unavailable outside the app shell */}
-          <img src="/brand/icon-192.png" alt="Golden Farms" width={96} height={96} className="rounded-full" />
+          <img src={brandAsset('/brand/icon-192.png')} alt="Golden Farms" width={96} height={96} className="rounded-full" />
           <h1 className="mt-10 text-display-s">We will be right back.</h1>
           <p className="mt-6 text-lg leading-relaxed text-charcoal/80">
             The Golden Farms website is temporarily unavailable. Please try again in a few minutes.

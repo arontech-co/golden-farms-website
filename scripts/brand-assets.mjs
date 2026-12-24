@@ -15,6 +15,8 @@ const mask=Buffer.from(`<svg width="${size}" height="${size}"><circle cx="${size
 const cropped=await sharp(src).extract({left,top,width:size,height:size}).ensureAlpha().composite([{input:mask,blend:'dest-in'}]).png().toBuffer()
 await sharp(cropped).resize(640).png({compressionLevel:9}).toFile(`${outDir}/golden-farms-emblem.png`)
 await sharp(cropped).resize(640).webp({quality:90}).toFile(`${outDir}/golden-farms-emblem.webp`)
+// small, pre-sharpened emblem for the header/footer lockup, served as-is (not re-encoded by next/image)
+await sharp(`${outDir}/golden-farms-emblem.png`).resize(192,192,{kernel:'lanczos3'}).sharpen({sigma:0.6,m1:0.5,m2:1.5}).webp({quality:90,alphaQuality:100,smartSubsample:true}).toFile(`${outDir}/golden-farms-emblem-sm.webp`)
 await sharp(cropped).resize(512).png().toFile(`${outDir}/icon-512.png`)
 await sharp(cropped).resize(192).png().toFile(`${outDir}/icon-192.png`)
 // apple icon: emblem on ivory square

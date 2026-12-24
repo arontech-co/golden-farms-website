@@ -19,10 +19,9 @@ const SOCIAL_LABEL: Record<string, string> = {
 type Props = {
   settings: SiteSetting
   products: { slug: string; title: string }[]
-  logoSrc?: string
 }
 
-export function Footer({ settings, products, logoSrc }: Props) {
+export function Footer({ settings, products }: Props) {
   const year = new Date().getFullYear()
   const contacts = contactPeople(settings)
   const location = businessLocation(settings)
@@ -33,7 +32,7 @@ export function Footer({ settings, products, logoSrc }: Props) {
     <footer className="on-dark relative overflow-hidden bg-charcoal text-ivory/80">
       <div className="container-gf grid gap-14 pb-12 pt-20 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)] lg:gap-20">
         <div>
-          <Logo tone="light" size="lg" src={logoSrc} />
+          <Logo tone="light" size="lg" />
           <p className="mt-8 font-display text-[1.7rem] font-semibold leading-tight text-soft-gold">
             {settings.tagline || BRAND.tagline}
           </p>

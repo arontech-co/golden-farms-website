@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 
 import { BRAND } from './site'
+import { brandAsset } from './brand-assets'
 
 const DEFAULT_OG = {
-  url: '/og-image.jpg',
+  url: brandAsset('/og-image.jpg'),
   width: 1200,
   height: 630,
   alt: 'Golden Farms — Cultivating Tomorrow’s Harvest Today',

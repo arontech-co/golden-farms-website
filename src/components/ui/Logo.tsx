@@ -20,7 +20,7 @@ export function Logo({
   size = 'md',
   className,
   priority,
-  src = BRAND.emblem,
+  src = BRAND.emblemSmall,
 }: Props) {
   const px = sizes[size]
   return (
@@ -31,6 +31,8 @@ export function Logo({
         width={px}
         height={px}
         priority={priority}
+        // The small emblem is already sized and sharpened; re-encoding it blurs the fine linework.
+        unoptimized={src === BRAND.emblemSmall}
         className="aspect-square shrink-0 rounded-full drop-shadow-[0_2px_6px_rgba(48,36,25,0.25)] transition-transform duration-500 ease-[var(--ease-out)] group-hover:rotate-[8deg]"
         style={{ width: px, height: px }}
       />

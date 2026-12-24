@@ -11,6 +11,7 @@ import { toImage } from '@/lib/media'
 import { getProducts, getSiteSettings } from '@/lib/payload'
 import { organizationSchema } from '@/lib/schema'
 import { BRAND, SITE_URL } from '@/lib/site'
+import { brandAsset } from '@/lib/brand-assets'
 import { contactPeople } from '@/lib/contact'
 
 import './globals.css'
@@ -41,15 +42,15 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: BRAND.name,
     locale: 'en_IN',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Golden Farms — Cultivating Tomorrow’s Harvest Today' }],
+    images: [{ url: brandAsset('/og-image.jpg'), width: 1200, height: 630, alt: 'Golden Farms — Cultivating Tomorrow’s Harvest Today' }],
   },
-  twitter: { card: 'summary_large_image', images: ['/og-image.jpg'] },
+  twitter: { card: 'summary_large_image', images: [brandAsset('/og-image.jpg')] },
   icons: {
     icon: [
-      { url: '/brand/icon-64.png', sizes: '64x64', type: 'image/png' },
-      { url: '/brand/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: brandAsset('/brand/icon-64.png'), sizes: '64x64', type: 'image/png' },
+      { url: brandAsset('/brand/icon-192.png'), sizes: '192x192', type: 'image/png' },
     ],
-    apple: '/brand/apple-icon.png',
+    apple: brandAsset('/brand/apple-icon.png'),
   },
   formatDetection: { telephone: false },
 }
@@ -71,7 +72,6 @@ export default async function FrontendLayout({ children }: { children: ReactNode
     image: toImage(p.featuredImage, p.title),
   }))
   const productLinks = products.map((p) => ({ slug: p.slug, title: p.title }))
-  const logoSrc = toImage(settings.logo)?.src
 
   return (
     <html lang="en-IN" data-scroll-behavior="smooth" className={`${cormorant.variable} ${manrope.variable}`}>
@@ -79,7 +79,7 @@ export default async function FrontendLayout({ children }: { children: ReactNode
         <MotionProvider>
           <Header products={navProducts} contacts={contactPeople(settings)} />
           <main id="main">{children}</main>
-          <Footer settings={settings} products={productLinks} logoSrc={logoSrc} />
+          <Footer settings={settings} products={productLinks} />
           {settings.whatsapp && <WhatsAppFloat number={settings.whatsapp} products={productLinks} />}
         </MotionProvider>
         <JsonLd data={organizationSchema(settings)} />

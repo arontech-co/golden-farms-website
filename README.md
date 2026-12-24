@@ -281,6 +281,6 @@ The files only resolve if the database being used holds the matching media recor
 
 Official assets live in `brand/` (original logo, the 2025 logo `golden-farms-logo-2025.png` — the original with only the
 year changed — and the visiting card, with its 2025 version `golden-farms-visiting-card-2025.png`) and `public/brand/` (transparent circular emblem,
-icons). The emblem is never redrawn — only masked to its circle. Palette: Harvest Gold `#D9AD35`, Deep Brown
+icons, and `golden-farms-emblem-sm.webp`, a 192 px sharpened emblem for the header/footer). The emblem is never redrawn — only masked to its circle. Palette: Harvest Gold `#D9AD35`, Deep Brown
 `#58300F`, Warm Ivory `#F8F4E9`, Soft Gold `#EACB78`, Charcoal Brown `#302419`, White. Typography: Cormorant
 Garamond (headings) + Manrope (body).
