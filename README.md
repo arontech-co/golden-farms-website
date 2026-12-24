@@ -35,6 +35,18 @@ Optional, to test enquiry emails locally: `docker compose --profile mail up -d` 
 | **Media** | All photographs, with alt text and credit/licence fields (credited images appear on `/image-credits`). |
 | **Site Settings** | Company name, tagline, established year, contact people (name + phone, any number of them), WhatsApp number, email, business address, Google Maps link, latitude/longitude, hours, social links, footer text. Empty fields are hidden on the site. |
 | **Page Images** | Hero/section photographs for every page. |
+| **Content Transfer** | `/admin/content-transfer`: **Export Content** downloads one ZIP of products, gallery, testimonials, site settings, page images and every image they use; **Import Content** loads such a ZIP into another Golden Farms site (e.g. development → production). |
+
+### Content Transfer
+- The ZIP holds `manifest.json` (format `golden-farms-content` v1, export date, site URL, collections), one JSON file per
+  collection/global under `collections/` and `globals/`, and the image files under `media/`.
+- Import first checks the whole ZIP and shows what will be created, updated or skipped, with a warning when existing
+  records will be overwritten; nothing is written until you confirm.
+- Records are matched by **slug** (products), **filename** (images) or **ID** (gallery, testimonials). Matching records
+  are updated, identical ones skipped, new ones created with their original ID when it is free. Nothing is ever deleted,
+  so importing the same ZIP twice changes nothing.
+- The import runs in one database transaction: if any record fails, all changes are rolled back and new image files removed.
+- Enquiries and user accounts are never exported or imported. Any signed-in CMS user can use the page.
 
 ### Verified-only product data
 Specifications, packaging options and storage notes each have a **“Verified — show on website”** checkbox. The seed

@@ -15,6 +15,8 @@ import { SiteSettings } from './globals/SiteSettings'
 import { PageImages } from './globals/PageImages'
 import { migrations } from './migrations'
 import { smtpConfig } from './lib/email-config'
+import { contentTransferEndpoints } from './lib/content-transfer/endpoints'
+import { withImportOnlyIds } from './lib/content-transfer/transfer'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -50,10 +52,21 @@ export default buildConfig({
         Logo: '/components/admin/AdminLogo#AdminLogo',
         Icon: '/components/admin/AdminIcon#AdminIcon',
       },
+      afterNavLinks: ['/components/admin/content-transfer/NavLink#ContentTransferNavLink'],
+      views: {
+        // Export / import site content as a ZIP (src/lib/content-transfer).
+        contentTransfer: {
+          Component: '/components/admin/content-transfer/ContentTransferView#ContentTransferView',
+          path: '/content-transfer',
+          exact: true,
+        },
+      },
     },
   },
-  collections: [Enquiries, Products, Gallery, Testimonials, Media, Users],
+  // withImportOnlyIds: only Content Transfer imports may set a record's ID (see allowIDOnCreate below).
+  collections: [Enquiries, Products, Gallery, Testimonials, Media, Users].map(withImportOnlyIds),
   globals: [SiteSettings, PageImages],
+  endpoints: contentTransferEndpoints,
   secret: process.env.PAYLOAD_SECRET,
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
@@ -68,6 +81,9 @@ export default buildConfig({
     // Development pushes the schema automatically. Production never pushes: it applies
     // these committed migrations on startup (and `npm run migrate` applies them explicitly).
     prodMigrations: migrations,
+    // Content Transfer imports keep each record's original ID when it is free on this site. Client-supplied
+    // IDs are dropped on every other create by withImportOnlyIds (src/lib/content-transfer/transfer.ts).
+    allowIDOnCreate: true,
   }),
   // Outgoing email (new-enquiry notifications). Without SMTP settings no adapter is
   // configured and notifications are skipped — enquiries are still saved.

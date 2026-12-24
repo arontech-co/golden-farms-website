@@ -1,0 +1,16 @@
+
+/* Content Transfer page (/admin/content-transfer) */
+.gf-transfer { max-width: 48rem; padding-bottom: 3rem; }
+.gf-transfer__lead { color: var(--theme-elevation-800); }
+.gf-transfer__card {
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: var(--style-radius-m);
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+  h2 { margin-top: 0; }
+}
+.gf-transfer__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; .btn { margin: 0.75rem 0 0; } }
+.gf-transfer__confirm, .gf-transfer__done { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--theme-elevation-150); }
+.gf-transfer__table { border-collapse: collapse; margin: 0.75rem 0; th, td { padding: 0.25rem 0.75rem 0.25rem 0; text-align: left; } }
+.gf-transfer__warning { color: var(--theme-warning-650, var(--theme-warning-500)); font-weight: 600; }
+.gf-transfer__error { color: var(--theme-error-500); margin-top: 0.75rem; }
