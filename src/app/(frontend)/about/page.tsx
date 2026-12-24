@@ -19,7 +19,7 @@ export const revalidate = 3600
 export const metadata: Metadata = pageMetadata({
   title: 'About Us',
   description:
-    'Golden Farms is an agricultural products supplier established in 2024, serving farms, livestock businesses and agricultural buyers in India.',
+    'Golden Farms is an agricultural products supplier established in 2025, serving farms, livestock businesses and agricultural buyers in India.',
   path: '/about',
 })
 

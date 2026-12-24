@@ -10,7 +10,7 @@ const text = Buffer.from(`<svg width="${W}" height="${H}">
   <text x="82" y="362" font-family="Georgia, serif" font-size="36" fill="#EACB78">Cultivating Tomorrow’s Harvest Today</text>
   <rect x="82" y="404" width="80" height="3" fill="#D9AD35"/>
   <text x="82" y="455" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#F8F4E9" letter-spacing="2">CORN SILAGE · WHEAT STRAW · PADDY STRAW</text>
-  <text x="82" y="495" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#EACB78" letter-spacing="2">BULK SUPPLY ENQUIRIES · EST. 2024</text>
+  <text x="82" y="495" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#EACB78" letter-spacing="2">BULK SUPPLY ENQUIRIES · EST. 2025</text>
 </svg>`)
 await sharp(bg).composite([{ input: shade }, { input: emblem, left: 920, top: 210 }, { input: text }]).jpeg({ quality: 85, mozjpeg: true }).toFile('public/og-image.jpg')
 console.log('public/og-image.jpg written')

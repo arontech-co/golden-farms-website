@@ -23,7 +23,7 @@ export const SiteSettings: GlobalConfig = {
       type: 'row',
       fields: [
         { name: 'companyName', type: 'text', required: true, defaultValue: 'Golden Farms' },
-        { name: 'establishedYear', type: 'number', defaultValue: 2024 },
+        { name: 'establishedYear', type: 'number', defaultValue: 2025 },
       ],
     },
     {

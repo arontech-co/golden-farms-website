@@ -469,7 +469,7 @@ async function seed() {
     data: {
       companyName: settings.companyName || 'Golden Farms',
       tagline: settings.tagline || 'Cultivating Tomorrow’s Harvest Today',
-      establishedYear: settings.establishedYear || 2024,
+      establishedYear: settings.establishedYear || 2025,
       contacts: settings.contacts?.length
         ? settings.contacts
         : [

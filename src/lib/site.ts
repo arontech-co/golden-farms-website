@@ -11,7 +11,7 @@ export const absoluteUrl = (path = '/') => `${SITE_URL}${path.startsWith('/') ? 
 export const BRAND = {
   name: 'Golden Farms',
   tagline: 'Cultivating Tomorrow’s Harvest Today',
-  established: 2024,
+  established: 2025,
   emblem: '/brand/golden-farms-emblem.png',
 } as const
 

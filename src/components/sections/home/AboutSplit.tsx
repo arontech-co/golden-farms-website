@@ -31,7 +31,7 @@ export function AboutSplit({ image, tagline }: { image: ImageData | null; taglin
           <h2 className="mt-3 text-heading">Growing Stronger Connections Through Agriculture.</h2>
           <div className="prose-gf mt-7 space-y-0 text-[1.05rem] leading-relaxed text-charcoal/85">
             <p>
-              Golden Farms is an agricultural products supply company established in 2024. We source and supply
+              Golden Farms is an agricultural products supply company established in 2025. We source and supply
               natural agricultural materials — corn silage, wheat straw and paddy straw — to business customers
               including dairy farms, livestock operations and agricultural buyers.
             </p>

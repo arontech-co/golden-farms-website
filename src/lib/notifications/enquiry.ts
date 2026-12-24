@@ -63,10 +63,17 @@ async function sendEnquiryEmail(payload: Payload, e: Enquiry) {
   const location = [e.city, e.state, e.country].filter(Boolean).join(', ')
   const adminUrl = absoluteUrl(`/admin/collections/enquiries/${e.id}`)
   const kind = e.source === 'contact' ? 'contact message' : 'quote request'
+  // Shown in India time, where the team works (the stored value is UTC).
+  const submitted = `${new Date(e.submittedAt ?? e.createdAt).toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  })} IST`
 
   const rows: [string, string][] = [
     ['Reference', reference],
     ['Type', e.source === 'contact' ? 'Contact form' : 'Request a Quote form'],
+    ['Submitted', submitted],
     ['Name', e.customerName],
     ['Company / farm', e.company || '—'],
     ['Phone', e.phone],
