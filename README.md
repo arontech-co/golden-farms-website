@@ -1,6 +1,6 @@
 # Golden Farms — website
 
-Marketing and enquiry website for **Golden Farms** (est. 2024) — supplier of corn silage, wheat straw and paddy straw.
+Marketing and enquiry website for **Golden Farms** (est. 2025) — supplier of corn silage, wheat straw and paddy straw.
 *Cultivating Tomorrow’s Harvest Today.*
 
 **Stack:** Next.js 16 (App Router, React 19, TypeScript) · Tailwind CSS v4 · Motion · Payload CMS 3 · PostgreSQL · Zod
@@ -274,12 +274,13 @@ The files only resolve if the database being used holds the matching media recor
 | `npm run migrate` / `migrate:status` / `migrate:create <name>` | Database migrations |
 | `scripts/backup.sh [dir]` / `scripts/restore.sh <dump> [media.tar.gz]` | Database + media backup and restore (see docs/DEPLOYMENT.md) |
 | `npm run generate:types` | Regenerate `src/payload-types.ts` |
-| `node scripts/brand-assets.mjs <logo> public/brand` | Regenerate transparent emblem + icons from the original logo |
+| `node scripts/brand-assets.mjs brand/golden-farms-logo-2025.png public/brand` | Regenerate transparent emblem + icons from the logo |
 | `node scripts/og-image.mjs` | Regenerate the social sharing image |
 
 ## Brand
 
-Official assets live in `brand/` (original logo and visiting card) and `public/brand/` (transparent circular emblem,
+Official assets live in `brand/` (original logo, the 2025 logo `golden-farms-logo-2025.png` — the original with only the
+year changed — and the visiting card, with its 2025 version `golden-farms-visiting-card-2025.png`) and `public/brand/` (transparent circular emblem,
 icons). The emblem is never redrawn — only masked to its circle. Palette: Harvest Gold `#D9AD35`, Deep Brown
 `#58300F`, Warm Ivory `#F8F4E9`, Soft Gold `#EACB78`, Charcoal Brown `#302419`, White. Typography: Cormorant
 Garamond (headings) + Manrope (body).
